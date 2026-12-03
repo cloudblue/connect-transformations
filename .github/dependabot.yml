@@ -6,11 +6,19 @@ updates:
       interval: "monthly"
     cooldown:
       default-days: 7
-    open-pull-requests-limit: 2
+    # Room for the major updates that come as their own pull requests, next to the monthly group.
+    open-pull-requests-limit: 5
+    ignore:
+      # 0.4.0 doesn't load in the locked flake8 3.9 (StringFormatChecker has no version), so lint fails.
+      # Dependabot counts a 0.x release as a minor update, so it would land in the group.
+      - dependency-name: "flake8-string-format"
+        versions: [">=0.4"]
     groups:
       python-dependencies:
         applies-to: version-updates
         patterns: ["*"]
+        # Major updates come as their own pull requests, so one that fails can't hold back the rest.
+        update-types: ["minor", "patch"]
       python-security:
         applies-to: security-updates
         patterns: ["*"]
@@ -29,11 +37,13 @@ updates:
       interval: "monthly"
     cooldown:
       default-days: 7
-    open-pull-requests-limit: 2
+    open-pull-requests-limit: 5
     groups:
       npm-dependencies:
         applies-to: version-updates
         patterns: ["*"]
+        # Major updates come as their own pull requests, so one that fails can't hold back the rest.
+        update-types: ["minor", "patch"]
       npm-security:
         applies-to: security-updates
         patterns: ["*"]
