@@ -15,34 +15,34 @@ readme = "./README.md"
 
 [tool.poetry.dependencies]
 python = ">=3.10,<4"
-connect-eaas-core = ">=27.14,<29"
-cachetools = "^5.3.0"
+connect-eaas-core = ">=27.14,<38"
+cachetools = ">=5.3,<8.0"
 jq = "^1.4.1"
 openpyxl = "^3.1.2"
-python-dateutil = "^2.8.2"
-urllib3 = "<2"
+python-dateutil = ">=2.8.2,<4.0.0"
+urllib3 = "<3"
 
 [tool.poetry.dev-dependencies]
-pytest = ">=6.1.2,<8"
-pytest-cov = ">=2.10.1,<5"
+pytest = ">=9.2.0,<10"
+pytest-cov = ">=5.0.0,<6"
 pytest-mock = "^3.3.1"
 mock = { version = "^4.0.3", markers = "python_version < '3.8'" }
-coverage = {extras = ["toml"], version = ">=5.3,<7"}
+coverage = {extras = ["toml"], version = ">=7.16.2,<8"}
 flake8 = ">=3.8,<6"
-flake8-bugbear = ">=20,<23"
+flake8-bugbear = ">=23.3.12,<24"
 flake8-cognitive-complexity = "^0.1"
-flake8-commas = "~2.0"
+flake8-commas = "~2.1"
 flake8-future-import = "~0.4"
 flake8-broken-line = ">=0.3,<0.7"
 flake8-comprehensions = "^3.3.1"
 flake8-debugger = "^4.0.0"
 flake8-eradicate = "^1.0.0"
-flake8-string-format = "^0.3.0"
-pytest-asyncio = "^0.21.0"
+flake8-string-format = "^0.4.0"
+pytest-asyncio = "^1.5.0"
 responses = "0.*"
 
 [tool.poetry.group.dev.dependencies]
-flake8-isort = "^6.0.0"
+flake8-isort = ">=6,<8"
 
 [build-system]
 requires = ["poetry-core>=1.0.0"]
