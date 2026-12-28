@@ -45,6 +45,12 @@ updates:
       default-days: 7
     open-pull-requests-limit: 5
     groups:
+      # Babel 8 needs jest 30 (jest 28 still loads Babel 7 internals), and @babel/core and
+      # @babel/preset-env need each other, so their major updates come in one pull request.
+      babel-and-jest:
+        applies-to: version-updates
+        patterns: ["@babel/*", "jest"]
+        update-types: ["major"]
       npm-dependencies:
         applies-to: version-updates
         patterns: ["*"]
